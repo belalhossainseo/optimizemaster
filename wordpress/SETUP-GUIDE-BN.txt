@@ -1,0 +1,32 @@
+Optimize Master - WordPress + Elementor setup (cPanel)
+=======================================================
+
+ধাপ ১: WordPress install (cPanel)
+  - cPanel -> "WordPress Manager" বা "Softaculous Apps Installer" -> WordPress -> Install
+  - Domain: optimizemasters.com, Protocol: https://, Directory: খালি রাখুন (root-এ install)
+  - Admin username ও শক্ত password দিন, Install চাপুন।
+  - আগের static সাইটের ফাইল (index.html, 0*.html, send.php, .htaccess) public_html থেকে সরিয়ে নিন
+    (WordPress নিজের .htaccess বানাবে)।
+
+ধাপ ২: Elementor install
+  - WP Admin (optimizemasters.com/wp-admin) -> Plugins -> Add New -> "Elementor" -> Install -> Activate
+    (Elementor Website Builder, Free version-ই যথেষ্ট)
+
+ধাপ ৩: Theme upload
+  - Appearance -> Themes -> Add New -> Upload Theme -> optimize-master-theme.zip -> Install Now -> Activate
+  - Activate করলেই ৯টা পেজ নিজে তৈরি হবে, Home পেজ front page হবে,
+    আর permalink হবে /pagename/ ধরনের।
+
+ধাপ ৪: Elementor-এ edit
+  - Pages -> All Pages -> যেকোনো পেজের নিচে "Edit with Elementor"
+  - প্রতিটা section আলাদা HTML widget। Widget-এ click করে বাঁ পাশের HTML box-এ লেখা, দাম,
+    লিংক বদলান। (Header আর footer-ও আলাদা widget; প্রতিটা পেজে আলাদা করে বদলাতে হয়।)
+  - নতুন পেজ বানাতে চাইলে Elementor-এর native widget (Heading, Text, Button) ব্যবহার করুন।
+
+Form: Audit আর Contact form-এর mail যায় info@optimizemasters.com-এ।
+  ঠিকানা বদলাতে functions.php-এর OM_TO_EMAIL লাইনটা edit করুন (Appearance -> Theme File Editor)।
+  Email spam-এ গেলে cPanel -> Email Deliverability-তে SPF/DKIM ঠিক করুন,
+  অথবা "WP Mail SMTP" plugin দিয়ে SMTP সেট করুন।
+
+কিছু পেজ মুছে গেলে: Appearance -> "Create / Repair Pages" চাপলে নেই-এমন পেজগুলো আবার তৈরি হবে
+  (যেসব পেজ আছে সেগুলো ছোঁয়া হয় না)।

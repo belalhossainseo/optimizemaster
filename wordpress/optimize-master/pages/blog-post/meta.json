@@ -1,0 +1,12 @@
+{
+ "slug": "blog-post",
+ "title": "Blog Post",
+ "seo_title": "Local Citation Audit &amp; Cleanup: Step-by-Step Guide (2026) | Optimize Master",
+ "description": "Find and fix wrong, duplicate and inconsistent business listings. A step-by-step local citation audit and cleanup guide.",
+ "sections": [
+  "01-header.html",
+  "02-section.html",
+  "03-section.html",
+  "04-footer.html"
+ ]
+}

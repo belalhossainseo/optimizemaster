@@ -1,0 +1,14 @@
+{
+ "slug": "blog",
+ "title": "Blog",
+ "seo_title": "Local SEO &amp; Citation Blog – Guides and Directory Lists | Optimize Master",
+ "description": "Practical guides on local citations, NAP consistency and ranking on Google Maps, plus country directory lists for local SEO.",
+ "sections": [
+  "01-header.html",
+  "02-section.html",
+  "03-section.html",
+  "04-section.html",
+  "05-section.html",
+  "06-footer.html"
+ ]
+}

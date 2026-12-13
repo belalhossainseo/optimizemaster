@@ -1,0 +1,17 @@
+{
+ "slug": "about",
+ "title": "About",
+ "seo_title": "About Optimize Master – Local SEO &amp; Citation Experts Since 2018",
+ "description": "Founded by Lizu, a Google Certified SEO expert, Optimize Master has helped businesses in 59+ countries rank locally since 2018.",
+ "sections": [
+  "01-header.html",
+  "02-section.html",
+  "03-section.html",
+  "04-section.html",
+  "05-section.html",
+  "06-section.html",
+  "07-section.html",
+  "08-section.html",
+  "09-footer.html"
+ ]
+}
