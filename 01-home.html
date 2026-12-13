@@ -283,11 +283,13 @@ footer [style*="grid-column: span 2"]{grid-column:1/-1!important;max-width:none!
         <span>✓ NAP consistency</span><span>✓ Duplicate listings</span><span>✓ Google Business Profile</span><span>✓ Top directories</span><span>✓ Page titles &amp; meta</span><span>✓ Site speed</span>
       </div>
     </div>
-    <form style="flex: 1 1 420px; background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 24px; padding: 36px; box-shadow: 0 20px 50px rgba(10,16,51,0.08); display: flex; flex-direction: column; gap: 16px">
-      <label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 700; color: #0A1033">Website URL<input type="url" placeholder="https://yourbusiness.com" style="padding: 15px 16px; border: 1.5px solid #CBD5E1; border-radius: 14px; font: inherit; font-weight: 500"></label>
-      <label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 700; color: #0A1033">Email<input type="email" placeholder="you@company.com" style="padding: 15px 16px; border: 1.5px solid #CBD5E1; border-radius: 14px; font: inherit; font-weight: 500"></label>
-      <label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 700; color: #0A1033">City &amp; country<input type="text" placeholder="e.g. Toronto, Canada" style="padding: 15px 16px; border: 1.5px solid #CBD5E1; border-radius: 14px; font: inherit; font-weight: 500"></label>
-      <button type="button" style="background: #1D4ED8; color: #FFFFFF; border: 0; padding: 17px; border-radius: 999px; font: inherit; font-weight: 800; font-size: 16px; cursor: pointer">Get My Free Audit</button>
+    <form id="audit-form" action="send.php" method="post" style="flex: 1 1 420px; background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 24px; padding: 36px; box-shadow: 0 20px 50px rgba(10,16,51,0.08); display: flex; flex-direction: column; gap: 16px">
+      <label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 700; color: #0A1033">Website URL<input name="website" required type="url" placeholder="https://yourbusiness.com" style="padding: 15px 16px; border: 1.5px solid #CBD5E1; border-radius: 14px; font: inherit; font-weight: 500"></label>
+      <label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 700; color: #0A1033">Email<input name="email" required type="email" placeholder="you@company.com" style="padding: 15px 16px; border: 1.5px solid #CBD5E1; border-radius: 14px; font: inherit; font-weight: 500"></label>
+      <label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 700; color: #0A1033">City &amp; country<input name="location" required type="text" placeholder="e.g. Toronto, Canada" style="padding: 15px 16px; border: 1.5px solid #CBD5E1; border-radius: 14px; font: inherit; font-weight: 500"></label>
+      <button type="submit" style="background: #1D4ED8; color: #FFFFFF; border: 0; padding: 17px; border-radius: 999px; font: inherit; font-weight: 800; font-size: 16px; cursor: pointer">Get My Free Audit</button>
+    <input type="text" name="company_fax" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;opacity:0" aria-hidden="true">
+      <p id="audit-status" role="status" style="margin:0;font-size:14px;font-weight:600;color:#1D4ED8"></p>
     </form>
   </div>
 </section>
@@ -375,4 +377,16 @@ pills('button[data-pill]',name=>{
  const posts=document.querySelectorAll('a[data-cat]');if(posts.length)posts.forEach(p=>p.hidden=!(name==='All'||p.dataset.cat===name));
  const t=document.getElementById('legal-title');if(t){t.textContent=name;document.querySelectorAll('.legal-name').forEach(e=>e.textContent=name)}});
 document.querySelectorAll('form').forEach(f=>{const b=f.querySelector('button:not([data-pill]):last-of-type');if(b)b.addEventListener('click',e=>{e.preventDefault();const m=document.createElement('p');m.style.cssText='background:#DCFCE7;color:#14532D;border-radius:14px;padding:16px;font-weight:700;margin:0';m.textContent='Thanks! We got your message and will reply within a few hours.';f.replaceChildren(m)})});
-}</script></body></html>
+}</script><script>
+(function(){var f=document.getElementById("audit-form");if(!f)return;
+f.addEventListener("submit",function(e){e.preventDefault();
+var st=document.getElementById("audit-status"),b=f.querySelector("button[type=submit]");
+b.disabled=true;st.style.color="#1D4ED8";st.textContent="Sending...";
+fetch(f.action,{method:"POST",body:new FormData(f),headers:{"Accept":"application/json"}})
+.then(function(r){return r.json()}).then(function(d){
+if(d.ok){st.textContent="Thanks! We'll send your free audit within 24 hours.";f.reset();}
+else{st.style.color="#B91C1C";st.textContent=d.error||"Something went wrong. Please email us directly.";}
+}).catch(function(){st.style.color="#B91C1C";st.textContent="Network error. Please try again.";})
+.then(function(){b.disabled=false;});});})();
+</script>
+</body></html>
